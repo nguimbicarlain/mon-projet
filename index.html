@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mon Portfolio - UX / UI Designer</title>
+  <style>
+    /* ===== RESET & BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #1a1a2e;
+      background: #f8f9fa;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      background: #1a1a2e;
+      color: white;
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #e94560;
+      letter-spacing: 2px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav a:hover {
+      color: #e94560;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #e94560;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #c73a54;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .btn-secondary:hover {
+      background: white;
+      color: #1a1a2e;
+      transform: translateY(-2px);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: white;
+      padding: 120px 0;
+      text-align: center;
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      max-width: 800px;
+      margin: 0 auto 20px;
+      line-height: 1.2;
+    }
+
+    .hero-content p {
+      font-size: 1.3rem;
+      max-width: 600px;
+      margin: 0 auto 30px;
+      opacity: 0.9;
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 80px 0;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 50px;
+      color: #1a1a2e;
+    }
+
+    /* ===== PROJECTS ===== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #e94560, #ff6b6b);
+    }
+
+    .card-content {
+      padding: 25px;
+    }
+
+    .card-content h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #e94560;
+      color: white;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      margin-right: 8px;
+      margin-top: 10px;
+    }
+
+    /* ===== ABOUT ===== */
+    .about-section {
+      background: white;
+    }
+
+    .about-section p {
+      max-width: 700px;
+      margin: 0 auto 30px;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    .skills {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: #e94560;
+      color: white;
+      padding: 8px 25px;
+      border-radius: 50px;
+      font-weight: 500;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-section {
+      background: #f0f2f5;
+    }
+
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+
+    .contact-form label {
+      display: block;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      margin-top: 5px;
+      transition: border-color 0.3s;
+      font-family: inherit;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: #e94560;
+    }
+
+    .contact-form button {
+      width: 100%;
+      font-size: 1.1rem;
+      padding: 15px;
+    }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      background: #1a1a2e;
+      color: white;
+      text-align: center;
+      padding: 30px 0;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .header-inner {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .nav {
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+
+      .hero-content p {
+        font-size: 1rem;
+      }
+
+      h2 {
+        font-size: 2rem;
+      }
+
+      .contact-form {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo" aria-label="Logo">MonNom</div>
+      <nav aria-label="Navigation principale" class="nav">
+        <a href="#projects">Projets</a>
+        <a href="#about">À propos</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="btn btn-primary">Me contacter</a>
+    </div>
+  </header>
+
+  <section class="hero" id="home" aria-label="Introduction">
+    <div class="container hero-content">
+      <h1>Designer UX/UI passionné par les expériences simples et efficaces</h1>
+      <p>Je transforme les problèmes en expériences utilisateur mémorables grâce à la recherche, le prototypage et les tests.</p>
+      <a href="#projects" class="btn btn-secondary">Voir mes projets</a>
+    </div>
+  </section>
+
+  <section id="projects" class="projects-section" aria-label="Projets">
+    <div class="container">
+      <h2>Projets récents</h2>
+      <div class="grid">
+        <article class="project-card">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Crect width='400' height='200' fill='%23e94560'/%3E%3Ctext x='50' y='115' font-family='Arial' font-size='24' fill='white'%3EProjet Mobile%3C/text%3E%3C/svg%3E" alt="Projet mobile" />
+          <div class="card-content">
+            <h3>Projet X – Application mobile</h3>
+            <p>Amélioration du onboarding et du flux utilisateur.</p>
+            <span class="tag">UX</span><span class="tag">UI</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Crect width='400' height='200' fill='%234285f4'/%3E%3Ctext x='50' y='115' font-family='Arial' font-size='24' fill='white'%3EProjet Web%3C/text%3E%3C/svg%3E" alt="Projet web" />
+          <div class="card-content">
+            <h3>Projet Y – Site e-commerce</h3>
+            <p>Refonte de l'expérience d'achat et du tunnel de conversion.</p>
+            <span class="tag">UX</span><span class="tag">Recherche</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Crect width='400' height='200' fill='%23f9a825'/%3E%3Ctext x='50' y='115' font-family='Arial' font-size='24' fill='white'%3EProjet Dashboard%3C/text%3E%3C/svg%3E" alt="Projet dashboard" />
+          <div class="card-content">
+            <h3>Projet Z – Dashboard analytics</h3>
+            <p>Création d'une interface de visualisation de données.</p>
+            <span class="tag">UI</span><span class="tag">Data</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about-section" aria-label="À propos">
+    <div class="container">
+      <h2>À propos</h2>
+      <p>Je m'appelle Nom, designer UX/UI basé à Ville. J'accompagne les équipes produit dans la recherche utilisateur, le wireframing et le prototypage.</p>
+      <div class="skills">
+        <span class="pill">UX Research</span>
+        <span class="pill">Wireframing</span>
+        <span class="pill">Prototypage</span>
+        <span class="pill">Accessibilité</span>
+        <span class="pill">User Testing</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-section" aria-label="Contact">
+    <div class="container">
+      <h2>Contactez-moi</h2>
+      <form action="#" method="post" class="contact-form" aria-label="Formulaire de contact">
+        <label>
+          Nom
+          <input type="text" name="name" required placeholder="Votre nom" />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required placeholder="votre@email.com" />
+        </label>
+        <label>
+          Message
+          <textarea name="message" rows="5" required placeholder="Votre message..."></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary">Envoyer</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer" aria-label="Pied de page">
+    <div class="container">
+      <p>&copy; 2026 Votre nom - Tous droits réservés</p>
+    </div>
+  </footer>
+</body>
+</html>
